@@ -24,6 +24,9 @@ import java.awt.Font;
 import javax.swing.JCheckBox;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import javax.swing.border.EmptyBorder;
 
 public class Interfaz extends JFrame {
 	private JTable table;
@@ -38,14 +41,22 @@ public class Interfaz extends JFrame {
 	private JTextField textField_Telefono;
 	private JTextField textField_Correo;
 	private JTextField textField_Licencia;
+	private JTable table_1;
+	private JTextField textField_IdCliente;
+	private JTextField textField_NombreCliente;
+	private JTextField textField_TelefonoCliente;
+	private JTextField textField_CorreoCliente;
+	private JTextField textField_LicenciaCliente;
+	private JTextField textField_FechaDeReferencia;
+	private JTextField textField;
+	private JTextField textField_1;
+	private JTextField textField_2;
+	private JTable table_2;
 	public Interfaz() {
 		getContentPane().setLayout(new BorderLayout(10, 10));
 		
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		getContentPane().add(tabbedPane, BorderLayout.NORTH);
-		
-		JPanel Nueva_Reservacion = new JPanel();
-		tabbedPane.addTab("Nueva Reservación", null, Nueva_Reservacion, null);
 		
 		table = new JTable();
 		table.setBackground(new Color(255, 255, 255));
@@ -63,93 +74,123 @@ public class Interfaz extends JFrame {
 		
 		JScrollPane scrollPane_1 = new JScrollPane();
 		scrollPane_1.setViewportView(table);
-		Inventario.add(scrollPane_1, BorderLayout.WEST);
+		Inventario.add(scrollPane_1, BorderLayout.CENTER);
 		
 		JPanel panel_1_1 = new JPanel();
-		Inventario.add(panel_1_1, BorderLayout.CENTER);
+		Inventario.add(panel_1_1, BorderLayout.EAST);
 		
 		JLabel lblNewLabel_6 = new JLabel("Filtro:");
 		
 		JComboBox comboBox_Filtro = new JComboBox();
 		comboBox_Filtro.setModel(new DefaultComboBoxModel(new String[] {"Todos", "Disponible", "No disponible"}));
 		
-		JButton btn_RegistrarVehiculo = new JButton("Registrar vehículo");
-		btn_RegistrarVehiculo.addActionListener(new ActionListener() {
+		JButton btn_BuscarVehiculo = new JButton("Buscar");
+		btn_BuscarVehiculo.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_BuscarVehiculo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btn_RegistrarVehiculo.setBackground(new Color(255, 255, 255));
+		btn_BuscarVehiculo.setBackground(new Color(255, 255, 255));
 		
 		JLabel lblNewLabel_5_1 = new JLabel("Tarifa diaria:");
-		lblNewLabel_5_1.setHorizontalAlignment(SwingConstants.LEFT);
+		lblNewLabel_5_1.setHorizontalAlignment(SwingConstants.RIGHT);
 		
 		JLabel lblNewLabel_4_1 = new JLabel("Placa:");
-		lblNewLabel_4_1.setHorizontalAlignment(SwingConstants.LEFT);
+		lblNewLabel_4_1.setHorizontalAlignment(SwingConstants.RIGHT);
 		
 		JLabel lblNewLabel_3_1 = new JLabel("Año:");
-		lblNewLabel_3_1.setHorizontalAlignment(SwingConstants.LEFT);
+		lblNewLabel_3_1.setHorizontalAlignment(SwingConstants.RIGHT);
 		
 		JLabel lblNewLabel_2_1 = new JLabel("Modelo:");
-		lblNewLabel_2_1.setHorizontalAlignment(SwingConstants.LEFT);
+		lblNewLabel_2_1.setHorizontalAlignment(SwingConstants.RIGHT);
 		
 		JLabel lblNewLabel_1_1 = new JLabel("Marca:");
-		lblNewLabel_1_1.setHorizontalAlignment(SwingConstants.LEFT);
+		lblNewLabel_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
 		
 		textField_Marca = new JTextField();
+		textField_Marca.setHorizontalAlignment(SwingConstants.LEFT);
 		textField_Marca.setColumns(10);
 		
 		textField_Modelo = new JTextField();
+		textField_Modelo.setHorizontalAlignment(SwingConstants.LEFT);
 		textField_Modelo.setColumns(10);
 		
 		textField_Año = new JTextField();
+		textField_Año.setHorizontalAlignment(SwingConstants.LEFT);
 		textField_Año.setColumns(10);
 		
 		textField_Placa = new JTextField();
+		textField_Placa.setHorizontalAlignment(SwingConstants.LEFT);
 		textField_Placa.setColumns(10);
 		
 		textField_Tarifa = new JTextField();
+		textField_Tarifa.setHorizontalAlignment(SwingConstants.LEFT);
 		textField_Tarifa.setColumns(10);
 		
-		JLabel lblNewLabel = new JLabel("Registrar nuevo vehículo");
+		JLabel lblNewLabel = new JLabel("Vehículo");
 		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 12));
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		
 		JLabel lblFiltrarTabla = new JLabel("Filtrar tabla");
 		lblFiltrarTabla.setHorizontalAlignment(SwingConstants.CENTER);
 		lblFiltrarTabla.setFont(new Font("Tahoma", Font.BOLD, 12));
+		
+		JButton btn_RegistrarVehículo = new JButton("Registrar vehículo");
+		btn_RegistrarVehículo.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btn_RegistrarVehículo.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_RegistrarVehículo.setBackground(Color.WHITE);
+		
+		JButton btn_ModificarDatosVehículo = new JButton("Modificar datos");
+		btn_ModificarDatosVehículo.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_ModificarDatosVehículo.setBackground(Color.WHITE);
+		
+		JButton btn_EliminarVehiculo = new JButton("Eliminar vehículo");
+		btn_EliminarVehiculo.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_EliminarVehiculo.setForeground(new Color(185, 0, 0));
+		btn_EliminarVehiculo.setBackground(Color.WHITE);
 		GroupLayout gl_panel_1_1 = new GroupLayout(panel_1_1);
 		gl_panel_1_1.setHorizontalGroup(
 			gl_panel_1_1.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_panel_1_1.createSequentialGroup()
 					.addContainerGap()
-					.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING)
+					.addGroup(gl_panel_1_1.createParallelGroup(Alignment.TRAILING)
 						.addGroup(gl_panel_1_1.createSequentialGroup()
 							.addComponent(lblNewLabel_6)
-							.addPreferredGap(ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
-							.addComponent(comboBox_Filtro, GroupLayout.PREFERRED_SIZE, 151, GroupLayout.PREFERRED_SIZE))
-						.addComponent(lblFiltrarTabla, GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
-						.addGroup(Alignment.TRAILING, gl_panel_1_1.createSequentialGroup()
+							.addPreferredGap(ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
+							.addComponent(comboBox_Filtro, GroupLayout.PREFERRED_SIZE, 141, GroupLayout.PREFERRED_SIZE)
+							.addContainerGap())
+						.addGroup(gl_panel_1_1.createSequentialGroup()
 							.addGroup(gl_panel_1_1.createParallelGroup(Alignment.TRAILING)
+								.addComponent(lblFiltrarTabla, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+								.addComponent(lblNewLabel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+								.addComponent(btn_EliminarVehiculo, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+								.addComponent(btn_ModificarDatosVehículo, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+								.addComponent(btn_RegistrarVehículo, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+								.addComponent(btn_BuscarVehiculo, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
 								.addGroup(gl_panel_1_1.createSequentialGroup()
-									.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING)
-										.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING, false)
-											.addComponent(lblNewLabel_5_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-											.addComponent(lblNewLabel_4_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-											.addComponent(lblNewLabel_3_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-											.addComponent(lblNewLabel_2_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-										.addComponent(lblNewLabel_1_1))
-									.addGap(18)
-									.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING)
+									.addGroup(gl_panel_1_1.createParallelGroup(Alignment.TRAILING)
 										.addGroup(gl_panel_1_1.createSequentialGroup()
-											.addComponent(textField_Tarifa, GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)
+											.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING, false)
+												.addComponent(lblNewLabel_1_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+												.addComponent(lblNewLabel_4_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+												.addComponent(lblNewLabel_3_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+												.addComponent(lblNewLabel_2_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+											.addGap(18))
+										.addGroup(gl_panel_1_1.createSequentialGroup()
+											.addComponent(lblNewLabel_5_1, GroupLayout.DEFAULT_SIZE, 64, Short.MAX_VALUE)
+											.addPreferredGap(ComponentPlacement.UNRELATED)))
+									.addGroup(gl_panel_1_1.createParallelGroup(Alignment.LEADING)
+										.addComponent(textField_Modelo, GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+										.addGroup(gl_panel_1_1.createSequentialGroup()
+											.addComponent(textField_Año, GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
 											.addPreferredGap(ComponentPlacement.RELATED))
-										.addComponent(textField_Placa, 133, 133, 133)
-										.addComponent(textField_Año, 133, 133, 133)
-										.addComponent(textField_Marca, GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)
-										.addComponent(textField_Modelo, GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)))
-								.addComponent(lblNewLabel, GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE))
-							.addGap(1))
-						.addComponent(btn_RegistrarVehiculo, GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)))
+										.addComponent(textField_Placa, GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+										.addComponent(textField_Marca, GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+										.addComponent(textField_Tarifa, Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE))))
+							.addGap(1))))
 		);
 		gl_panel_1_1.setVerticalGroup(
 			gl_panel_1_1.createParallelGroup(Alignment.LEADING)
@@ -160,7 +201,7 @@ public class Interfaz extends JFrame {
 					.addGroup(gl_panel_1_1.createParallelGroup(Alignment.BASELINE)
 						.addComponent(comboBox_Filtro, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
 						.addComponent(lblNewLabel_6))
-					.addGap(30)
+					.addGap(27)
 					.addComponent(lblNewLabel)
 					.addGap(15)
 					.addGroup(gl_panel_1_1.createParallelGroup(Alignment.BASELINE)
@@ -180,11 +221,17 @@ public class Interfaz extends JFrame {
 						.addComponent(textField_Placa, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
 					.addGap(18)
 					.addGroup(gl_panel_1_1.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblNewLabel_5_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textField_Tarifa, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_Tarifa, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE)
+						.addComponent(lblNewLabel_5_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
 					.addGap(18)
-					.addComponent(btn_RegistrarVehiculo, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
-					.addContainerGap(141, Short.MAX_VALUE))
+					.addComponent(btn_BuscarVehiculo, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_RegistrarVehículo, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_ModificarDatosVehículo, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_EliminarVehiculo, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addContainerGap(106, Short.MAX_VALUE))
 		);
 		panel_1_1.setLayout(gl_panel_1_1);
 		
@@ -399,6 +446,249 @@ public class Interfaz extends JFrame {
 					.addContainerGap(57, Short.MAX_VALUE))
 		);
 		panel_1.setLayout(gl_panel_1);
+		
+		JPanel Clientes = new JPanel();
+		tabbedPane.addTab("Clientes", null, Clientes, null);
+		Clientes.setLayout(new BorderLayout(0, 0));
+		
+		JScrollPane scrollPane_1_1 = new JScrollPane();
+		Clientes.add(scrollPane_1_1, BorderLayout.CENTER);
+		
+		table_1 = new JTable();
+		table_1.setModel(new DefaultTableModel(
+			new Object[][] {
+			},
+			new String[] {
+				"ID Cliente", "Nombre", "Tel\u00E9fono", "Correo", "Licencia"
+			}
+		));
+		scrollPane_1_1.setViewportView(table_1);
+		
+		JPanel panel_3 = new JPanel();
+		Clientes.add(panel_3, BorderLayout.EAST);
+		
+		JLabel lblBuscarCliente = new JLabel("Cliente");
+		lblBuscarCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		lblBuscarCliente.setFont(new Font("Tahoma", Font.BOLD, 12));
+		
+		JLabel lblNewLabel_1_1_1 = new JLabel("ID Cliente:");
+		lblNewLabel_1_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
+		
+		textField_IdCliente = new JTextField();
+		textField_IdCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_IdCliente.setColumns(10);
+		
+		textField_NombreCliente = new JTextField();
+		textField_NombreCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_NombreCliente.setColumns(10);
+		
+		JLabel lblNewLabel_2_1_1 = new JLabel("Nombre:");
+		lblNewLabel_2_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
+		
+		JLabel lblNewLabel_3_1_1 = new JLabel("Teléfono:");
+		lblNewLabel_3_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
+		
+		textField_TelefonoCliente = new JTextField();
+		textField_TelefonoCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_TelefonoCliente.setColumns(10);
+		
+		textField_CorreoCliente = new JTextField();
+		textField_CorreoCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_CorreoCliente.setColumns(10);
+		
+		JLabel lblNewLabel_4_1_1 = new JLabel("Correo:");
+		lblNewLabel_4_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
+		
+		JLabel lblNewLabel_5_1_1 = new JLabel("Licencia:");
+		lblNewLabel_5_1_1.setHorizontalAlignment(SwingConstants.RIGHT);
+		
+		textField_LicenciaCliente = new JTextField();
+		textField_LicenciaCliente.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_LicenciaCliente.setColumns(10);
+		
+		JButton btn_BuscarCliente = new JButton("Buscar");
+		btn_BuscarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_BuscarCliente.setBackground(Color.WHITE);
+		
+		JButton btn_RegistrarCliente = new JButton("Registrar cliente");
+		btn_RegistrarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_RegistrarCliente.setBackground(Color.WHITE);
+		
+		JButton btn_ModificarDatosCliente = new JButton("Modificar datos");
+		btn_ModificarDatosCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_ModificarDatosCliente.setBackground(Color.WHITE);
+		
+		JButton btn_EliminarCliente = new JButton("Eliminar cliente");
+		btn_EliminarCliente.setForeground(new Color(185, 0, 0));
+		btn_EliminarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
+		btn_EliminarCliente.setBackground(Color.WHITE);
+		GroupLayout gl_panel_3 = new GroupLayout(panel_3);
+		gl_panel_3.setHorizontalGroup(
+			gl_panel_3.createParallelGroup(Alignment.LEADING)
+				.addComponent(lblBuscarCliente, GroupLayout.PREFERRED_SIZE, 239, GroupLayout.PREFERRED_SIZE)
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(1)
+					.addComponent(lblNewLabel_1_1_1, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(textField_IdCliente, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(1)
+					.addComponent(lblNewLabel_2_1_1, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(textField_NombreCliente, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(1)
+					.addComponent(lblNewLabel_3_1_1, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(textField_TelefonoCliente, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(1)
+					.addComponent(lblNewLabel_4_1_1, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(textField_CorreoCliente, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(1)
+					.addComponent(lblNewLabel_5_1_1, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(textField_LicenciaCliente, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(10)
+					.addComponent(btn_BuscarCliente, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(10)
+					.addComponent(btn_RegistrarCliente, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(10)
+					.addComponent(btn_ModificarDatosCliente, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE))
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(10)
+					.addComponent(btn_EliminarCliente, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE))
+		);
+		gl_panel_3.setVerticalGroup(
+			gl_panel_3.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel_3.createSequentialGroup()
+					.addGap(10)
+					.addComponent(lblBuscarCliente)
+					.addGap(20)
+					.addGroup(gl_panel_3.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_3.createSequentialGroup()
+							.addGap(3)
+							.addComponent(lblNewLabel_1_1_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_IdCliente, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+					.addGap(18)
+					.addGroup(gl_panel_3.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_3.createSequentialGroup()
+							.addGap(3)
+							.addComponent(lblNewLabel_2_1_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_NombreCliente, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+					.addGap(18)
+					.addGroup(gl_panel_3.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_3.createSequentialGroup()
+							.addGap(3)
+							.addComponent(lblNewLabel_3_1_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_TelefonoCliente, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+					.addGap(18)
+					.addGroup(gl_panel_3.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_3.createSequentialGroup()
+							.addGap(3)
+							.addComponent(lblNewLabel_4_1_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_CorreoCliente, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+					.addGap(18)
+					.addGroup(gl_panel_3.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_3.createSequentialGroup()
+							.addGap(3)
+							.addComponent(lblNewLabel_5_1_1, GroupLayout.PREFERRED_SIZE, 12, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textField_LicenciaCliente, GroupLayout.PREFERRED_SIZE, 18, GroupLayout.PREFERRED_SIZE))
+					.addGap(27)
+					.addComponent(btn_BuscarCliente, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_RegistrarCliente, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_ModificarDatosCliente, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(btn_EliminarCliente, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE))
+		);
+		panel_3.setLayout(gl_panel_3);
+		
+		JPanel Reporte_de_Reservaciones = new JPanel();
+		Reporte_de_Reservaciones.setBorder(new EmptyBorder(15, 15, 15, 15));
+		tabbedPane.addTab("Reporte de Reservaciones", null, Reporte_de_Reservaciones, null);
+		Reporte_de_Reservaciones.setLayout(new BorderLayout(0, 0));
+		
+		JPanel Filtros = new JPanel();
+		Reporte_de_Reservaciones.add(Filtros, BorderLayout.NORTH);
+		FlowLayout fl_Filtros = new FlowLayout(FlowLayout.CENTER, 10, 5);
+		Filtros.setLayout(fl_Filtros);
+		
+		JLabel lblNewLabel_3 = new JLabel("Filtro:");
+		lblNewLabel_3.setHorizontalAlignment(SwingConstants.LEFT);
+		Filtros.add(lblNewLabel_3);
+		
+		JComboBox comboBox_FiltroFecha = new JComboBox();
+		comboBox_FiltroFecha.setModel(new DefaultComboBoxModel(new String[] {"Día", "Semana", "Mes"}));
+		Filtros.add(comboBox_FiltroFecha);
+		
+		JLabel lblNewLabel_4 = new JLabel("Fecha de Referencia:");
+		Filtros.add(lblNewLabel_4);
+		
+		textField_FechaDeReferencia = new JTextField();
+		Filtros.add(textField_FechaDeReferencia);
+		textField_FechaDeReferencia.setColumns(10);
+		
+		JButton btn_ImprimirReporte = new JButton("Imprimir Reporte");
+		btn_ImprimirReporte.setFont(new Font("Tahoma", Font.BOLD, 10));
+		Filtros.add(btn_ImprimirReporte);
+		
+		JPanel Reporte = new JPanel();
+		Reporte_de_Reservaciones.add(Reporte, BorderLayout.CENTER);
+		Reporte.setLayout(new BorderLayout(0, 5));
+		
+		JPanel Resumen = new JPanel();
+		Reporte.add(Resumen, BorderLayout.NORTH);
+		Resumen.setLayout(new GridLayout(2, 3, 8, 0));
+		
+		JLabel lblNewLabel_5 = new JLabel("Total Reservaciones");
+		lblNewLabel_5.setFont(new Font("Tahoma", Font.BOLD, 10));
+		lblNewLabel_5.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(lblNewLabel_5);
+		
+		JLabel lblNewLabel_8 = new JLabel("Vehículos Rentados");
+		lblNewLabel_8.setFont(new Font("Tahoma", Font.BOLD, 10));
+		lblNewLabel_8.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(lblNewLabel_8);
+		
+		JLabel lblNewLabel_7 = new JLabel("Ingresos Totales");
+		lblNewLabel_7.setFont(new Font("Tahoma", Font.BOLD, 10));
+		lblNewLabel_7.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(lblNewLabel_7);
+		
+		textField = new JTextField();
+		textField.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField);
+		textField.setColumns(10);
+		
+		textField_1 = new JTextField();
+		textField_1.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField_1);
+		textField_1.setColumns(10);
+		
+		textField_2 = new JTextField();
+		textField_2.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField_2);
+		textField_2.setColumns(10);
+		
+		JScrollPane scrollPane = new JScrollPane();
+		Reporte.add(scrollPane, BorderLayout.CENTER);
+		
+		table_2 = new JTable();
+		table_2.setModel(new DefaultTableModel(
+			new Object[][] {
+			},
+			new String[] {
+				"ID Renta", "Cliente", "Veh\u00EDculo", "Placa", "D\u00EDas", "Seguro", "Fecha de Inicio", "Costo"
+			}
+		));
+		scrollPane.setViewportView(table_2);
 	}
 	public JTextField getTextField_Marca() {
 		return textField_Marca;
