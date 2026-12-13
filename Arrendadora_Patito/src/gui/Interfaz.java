@@ -27,6 +27,7 @@ import java.awt.event.ActionEvent;
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import javax.swing.border.EmptyBorder;
+import javax.swing.ButtonGroup;
 
 public class Interfaz extends JFrame {
 	private JTable table;
@@ -48,15 +49,35 @@ public class Interfaz extends JFrame {
 	private JTextField textField_CorreoCliente;
 	private JTextField textField_LicenciaCliente;
 	private JTextField textField_FechaDeReferencia;
-	private JTextField textField;
-	private JTextField textField_1;
-	private JTextField textField_2;
+	private JTextField textField_TotalReservaciones;
+	private JTextField textField_VehículosRentados;
+	private JTextField textField_IngresosTotales;
 	private JTable table_2;
+	private JButton btn_BuscarVehiculo;
+	private JButton btn_RegistrarVehículo;
+	private JButton btn_ModificarDatosVehículo;
+	private JButton btn_EliminarVehiculo;
+	private JButton btn_Buscar;
+	private JButton btn_GuardarCambios;
+	private JButton btn_CancelarReservacion;
+	private JButton btn_BuscarCliente;
+	private JButton btn_RegistrarCliente;
+	private JButton btn_ModificarDatosCliente;
+	private JButton btn_EliminarCliente;
+	private JButton btn_ImprimirReporte;
+	private JComboBox comboBox_FiltroFecha;
+	private JComboBox comboBox_Categoria;
+	private JComboBox comboBox_Vehiculo;
+	private JComboBox comboBox_Filtro;
+	private JCheckBox chckbx_Basico;
+	private JCheckBox chckbx_Amplio;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+	
 	public Interfaz() {
 		getContentPane().setLayout(new BorderLayout(10, 10));
 		
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-		getContentPane().add(tabbedPane, BorderLayout.NORTH);
+		getContentPane().add(tabbedPane, BorderLayout.CENTER);
 		
 		table = new JTable();
 		table.setBackground(new Color(255, 255, 255));
@@ -81,10 +102,10 @@ public class Interfaz extends JFrame {
 		
 		JLabel lblNewLabel_6 = new JLabel("Filtro:");
 		
-		JComboBox comboBox_Filtro = new JComboBox();
+		comboBox_Filtro = new JComboBox();
 		comboBox_Filtro.setModel(new DefaultComboBoxModel(new String[] {"Todos", "Disponible", "No disponible"}));
 		
-		JButton btn_BuscarVehiculo = new JButton("Buscar");
+		btn_BuscarVehiculo = new JButton("Buscar");
 		btn_BuscarVehiculo.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_BuscarVehiculo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -135,7 +156,7 @@ public class Interfaz extends JFrame {
 		lblFiltrarTabla.setHorizontalAlignment(SwingConstants.CENTER);
 		lblFiltrarTabla.setFont(new Font("Tahoma", Font.BOLD, 12));
 		
-		JButton btn_RegistrarVehículo = new JButton("Registrar vehículo");
+		btn_RegistrarVehículo = new JButton("Registrar vehículo");
 		btn_RegistrarVehículo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -143,11 +164,11 @@ public class Interfaz extends JFrame {
 		btn_RegistrarVehículo.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_RegistrarVehículo.setBackground(Color.WHITE);
 		
-		JButton btn_ModificarDatosVehículo = new JButton("Modificar datos");
+		btn_ModificarDatosVehículo = new JButton("Modificar datos");
 		btn_ModificarDatosVehículo.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_ModificarDatosVehículo.setBackground(Color.WHITE);
 		
-		JButton btn_EliminarVehiculo = new JButton("Eliminar vehículo");
+		btn_EliminarVehiculo = new JButton("Eliminar vehículo");
 		btn_EliminarVehiculo.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_EliminarVehiculo.setForeground(new Color(185, 0, 0));
 		btn_EliminarVehiculo.setBackground(Color.WHITE);
@@ -250,7 +271,7 @@ public class Interfaz extends JFrame {
 		textField_IdReserva = new JTextField();
 		textField_IdReserva.setColumns(45);
 		
-		JButton btn_Buscar = new JButton("Buscar");
+		btn_Buscar = new JButton("Buscar");
 		btn_Buscar.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
@@ -310,20 +331,22 @@ public class Interfaz extends JFrame {
 		JLabel lblNewLabel_2_9 = new JLabel("Licencia:");
 		lblNewLabel_2_9.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
-		JComboBox comboBox_Categoria = new JComboBox();
+		comboBox_Categoria = new JComboBox();
 		
 		JLabel lblNewLabel_2_10 = new JLabel("");
 		lblNewLabel_2_10.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
-		JComboBox comboBox_Vehiculo = new JComboBox();
+		comboBox_Vehiculo = new JComboBox();
 		
 		textField_DiasRenta = new JTextField();
 		textField_DiasRenta.setColumns(10);
 		
-		JCheckBox chckbx_Basico = new JCheckBox("Básico");
+		chckbx_Basico = new JCheckBox("Básico");
+		buttonGroup.add(chckbx_Basico);
 		chckbx_Basico.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
-		JCheckBox chckbx_Amplio = new JCheckBox("Amplio");
+		chckbx_Amplio = new JCheckBox("Amplio");
+		buttonGroup.add(chckbx_Amplio);
 		chckbx_Amplio.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
 		textField_Nombre = new JTextField();
@@ -338,11 +361,11 @@ public class Interfaz extends JFrame {
 		textField_Licencia = new JTextField();
 		textField_Licencia.setColumns(10);
 		
-		JButton btn_CancelarReservacion = new JButton("Cancelar Reservación");
+		btn_CancelarReservacion = new JButton("Cancelar Reservación");
 		btn_CancelarReservacion.setForeground(new Color(185, 0, 0));
 		btn_CancelarReservacion.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
-		JButton btn_GuardarCambios = new JButton("Guardar Cambios");
+		btn_GuardarCambios = new JButton("Guardar Cambios");
 		btn_GuardarCambios.setFont(new Font("Tahoma", Font.BOLD, 10));
 		
 		JLabel lblNewLabel_2_5_1 = new JLabel("Datos del Vehículo");
@@ -506,19 +529,19 @@ public class Interfaz extends JFrame {
 		textField_LicenciaCliente.setHorizontalAlignment(SwingConstants.CENTER);
 		textField_LicenciaCliente.setColumns(10);
 		
-		JButton btn_BuscarCliente = new JButton("Buscar");
+		btn_BuscarCliente = new JButton("Buscar");
 		btn_BuscarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_BuscarCliente.setBackground(Color.WHITE);
 		
-		JButton btn_RegistrarCliente = new JButton("Registrar cliente");
+		btn_RegistrarCliente = new JButton("Registrar cliente");
 		btn_RegistrarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_RegistrarCliente.setBackground(Color.WHITE);
 		
-		JButton btn_ModificarDatosCliente = new JButton("Modificar datos");
+		btn_ModificarDatosCliente = new JButton("Modificar datos");
 		btn_ModificarDatosCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_ModificarDatosCliente.setBackground(Color.WHITE);
 		
-		JButton btn_EliminarCliente = new JButton("Eliminar cliente");
+		btn_EliminarCliente = new JButton("Eliminar cliente");
 		btn_EliminarCliente.setForeground(new Color(185, 0, 0));
 		btn_EliminarCliente.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btn_EliminarCliente.setBackground(Color.WHITE);
@@ -624,7 +647,7 @@ public class Interfaz extends JFrame {
 		lblNewLabel_3.setHorizontalAlignment(SwingConstants.LEFT);
 		Filtros.add(lblNewLabel_3);
 		
-		JComboBox comboBox_FiltroFecha = new JComboBox();
+		comboBox_FiltroFecha = new JComboBox();
 		comboBox_FiltroFecha.setModel(new DefaultComboBoxModel(new String[] {"Día", "Semana", "Mes"}));
 		Filtros.add(comboBox_FiltroFecha);
 		
@@ -635,7 +658,7 @@ public class Interfaz extends JFrame {
 		Filtros.add(textField_FechaDeReferencia);
 		textField_FechaDeReferencia.setColumns(10);
 		
-		JButton btn_ImprimirReporte = new JButton("Imprimir Reporte");
+		btn_ImprimirReporte = new JButton("Imprimir Reporte");
 		btn_ImprimirReporte.setFont(new Font("Tahoma", Font.BOLD, 10));
 		Filtros.add(btn_ImprimirReporte);
 		
@@ -662,20 +685,20 @@ public class Interfaz extends JFrame {
 		lblNewLabel_7.setHorizontalAlignment(SwingConstants.CENTER);
 		Resumen.add(lblNewLabel_7);
 		
-		textField = new JTextField();
-		textField.setHorizontalAlignment(SwingConstants.CENTER);
-		Resumen.add(textField);
-		textField.setColumns(10);
+		textField_TotalReservaciones = new JTextField();
+		textField_TotalReservaciones.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField_TotalReservaciones);
+		textField_TotalReservaciones.setColumns(10);
 		
-		textField_1 = new JTextField();
-		textField_1.setHorizontalAlignment(SwingConstants.CENTER);
-		Resumen.add(textField_1);
-		textField_1.setColumns(10);
+		textField_VehículosRentados = new JTextField();
+		textField_VehículosRentados.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField_VehículosRentados);
+		textField_VehículosRentados.setColumns(10);
 		
-		textField_2 = new JTextField();
-		textField_2.setHorizontalAlignment(SwingConstants.CENTER);
-		Resumen.add(textField_2);
-		textField_2.setColumns(10);
+		textField_IngresosTotales = new JTextField();
+		textField_IngresosTotales.setHorizontalAlignment(SwingConstants.CENTER);
+		Resumen.add(textField_IngresosTotales);
+		textField_IngresosTotales.setColumns(10);
 		
 		JScrollPane scrollPane = new JScrollPane();
 		Reporte.add(scrollPane, BorderLayout.CENTER);
@@ -689,6 +712,21 @@ public class Interfaz extends JFrame {
 			}
 		));
 		scrollPane.setViewportView(table_2);
+	}
+	public JTextField getTextField_IdCliente() {
+		return textField_IdCliente;
+	}
+	public JTextField getTextField_NombreCliente() {
+		return textField_NombreCliente;
+	}
+	public JTextField getTextField_TelefonoCliente() {
+		return textField_TelefonoCliente;
+	}
+	public JTextField getTextField_CorreoCliente() {
+		return textField_CorreoCliente;
+	}
+	public JTextField getTextField_LicenciaCliente() {
+		return textField_LicenciaCliente;
 	}
 	public JTextField getTextField_Marca() {
 		return textField_Marca;
@@ -723,4 +761,105 @@ public class Interfaz extends JFrame {
 	public JTextField getTextField_Licencia() {
 		return textField_Licencia;
 	}
+	
+	public JButton getBtn_BuscarVehiculo() {
+		return btn_BuscarVehiculo;
+	}
+
+	public JButton getBtn_RegistrarVehículo() {
+		return btn_RegistrarVehículo;
+	}
+
+	public JButton getBtn_ModificarDatosVehículo() {
+		return btn_ModificarDatosVehículo;
+	}
+
+	public JButton getBtn_EliminarVehiculo() {
+		return btn_EliminarVehiculo;
+	}
+
+	public JButton getBtn_Buscar() {
+		return btn_Buscar;
+	}
+
+	public JButton getBtn_GuardarCambios() {
+		return btn_GuardarCambios;
+	}
+
+	public JButton getBtn_CancelarReservacion() {
+		return btn_CancelarReservacion;
+	}
+
+	public JButton getBtn_BuscarCliente() {
+		return btn_BuscarCliente;
+	}
+
+	public JButton getBtn_RegistrarCliente() {
+		return btn_RegistrarCliente;
+	}
+
+	public JButton getBtn_ModificarDatosCliente() {
+		return btn_ModificarDatosCliente;
+	}
+
+	public JButton getBtn_EliminarCliente() {
+		return btn_EliminarCliente;
+	}
+
+	public JButton getBtn_ImprimirReporte() {
+		return btn_ImprimirReporte;
+	}
+	
+	public JTable getTable() {
+		return table;
+	}
+	
+	public JTable getTable_1() {
+		return table_1;
+	}
+	
+	public JTable getTable_2() {
+		return table_2;
+	}
+	
+	public JComboBox getComboBox_FiltroFecha() {
+		return comboBox_FiltroFecha;
+	}
+	
+	public JComboBox getComboBox_Categoria() {
+		return comboBox_Categoria;
+	}
+	
+	public JComboBox getComboBox_Vehiculo() {
+		return comboBox_Vehiculo;
+	}
+	
+	public JComboBox getComboBox_Filtro() {
+		return comboBox_Filtro;
+	}
+	
+	public JCheckBox getChckbx_Basico() {
+		return chckbx_Basico;
+	}
+	
+	public JCheckBox getChckbx_Amplio() {
+		return chckbx_Amplio;
+	}
+	
+	public JTextField getTextField_FechaDeReferencia() {
+		return textField_FechaDeReferencia;
+	}
+	
+	public JTextField getTextField_TotalReservaciones() {
+		return textField_TotalReservaciones;
+	}
+	
+	public JTextField getTextField_VehículosRentados() {
+		return textField_VehículosRentados;
+	}
+	
+	public JTextField getTextField_IngresosTotales() {
+		return textField_IngresosTotales;
+	}
+	
 }
