@@ -1,38 +1,53 @@
 package modelo;
 
-import java.util.ArrayList;
+import dao.ClienteDAO;
+import dao.ConexionDB;
+import dao.RentaDAO;
+import dao.VehiculoDAO;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class EmpresaRenta {
 
-    private ArrayList<Vehiculo> inventario;
-    private ArrayList<Cliente> clientes;
-    private ArrayList<Renta> historialRentas;
+    private final ArrayList<Vehiculo> inventario;
+    private final ArrayList<Cliente> clientes;
+    private final ArrayList<Renta> historialRentas;
+
+    private final ClienteDAO clienteDAO;
+    private final VehiculoDAO vehiculoDAO;
+    private final RentaDAO rentaDAO;
 
     public EmpresaRenta() {
-        this.inventario = new ArrayList<>();
-        this.clientes = new ArrayList<>();
-        this.historialRentas = new ArrayList<>();
+        ConexionDB.inicializarTablas();
+
+        this.clienteDAO = new ClienteDAO();
+        this.vehiculoDAO = new VehiculoDAO();
+        this.rentaDAO = new RentaDAO();
+
+        this.clientes = clienteDAO.listarTodos();
+        this.inventario = vehiculoDAO.listarTodos();
+        this.historialRentas = rentaDAO.listarTodas(this.clientes, this.inventario);
     }
 
     public Vehiculo buscarVehiculoPorPlaca(String placa) {
         for (Vehiculo vehiculo : inventario) {
             if (vehiculo.getPlaca().equalsIgnoreCase(placa)) {
-                return vehiculo; 
+                return vehiculo;
             }
         }
-        return null; 
+        return null;
     }
 
     public boolean registrarVehiculo(Vehiculo vehiculo) {
         Vehiculo existente = buscarVehiculoPorPlaca(vehiculo.getPlaca());
 
         if (existente == null) {
-            inventario.add(vehiculo);
-            return true;
-        } else {
-            return false; 
+            if (vehiculoDAO.insertar(vehiculo)) {
+                inventario.add(vehiculo);
+                return true;
+            }
         }
+        return false;
     }
 
     public boolean modificarVehiculo(String placa, String nuevaMarca, String nuevoModelo, int nuevoAnio, double nuevaTarifa) {
@@ -43,21 +58,21 @@ public class EmpresaRenta {
             vehiculo.setModelo(nuevoModelo);
             vehiculo.setAnio(nuevoAnio);
             vehiculo.setTarifaDiaria(nuevaTarifa);
-            return true; 
-        } else {
-            return false; 
+            return vehiculoDAO.actualizar(vehiculo);
         }
+        return false;
     }
 
     public boolean eliminarVehiculo(String placa) {
         Vehiculo vehiculo = buscarVehiculoPorPlaca(placa);
 
         if (vehiculo != null && vehiculo.isDisponible()) {
-            inventario.remove(vehiculo);
-            return true;
-        } else {
-            return false;
+            if (vehiculoDAO.eliminar(placa)) {
+                inventario.remove(vehiculo);
+                return true;
+            }
         }
+        return false;
     }
 
     public ArrayList<Vehiculo> getInventario() {
@@ -71,7 +86,7 @@ public class EmpresaRenta {
     public ArrayList<Renta> getHistorialRentas() {
         return historialRentas;
     }
-    
+
     public Cliente buscarClientePorId(String idCliente) {
         for (Cliente cliente : clientes) {
             if (cliente.getIdCliente().equalsIgnoreCase(idCliente)) {
@@ -83,12 +98,13 @@ public class EmpresaRenta {
 
     public boolean registrarCliente(Cliente cliente) {
         if (buscarClientePorId(cliente.getIdCliente()) == null) {
-            clientes.add(cliente);
-            return true;
+            if (clienteDAO.insertar(cliente)) {
+                clientes.add(cliente);
+                return true;
+            }
         }
-        return false; 
+        return false;
     }
-
 
     public ArrayList<Vehiculo> obtenerVehiculosDisponiblesPorCategoria(String categoria) {
         ArrayList<Vehiculo> disponibles = new ArrayList<>();
@@ -107,19 +123,22 @@ public class EmpresaRenta {
         }
 
         if (buscarClientePorId(cliente.getIdCliente()) == null) {
-            registrarCliente(cliente);
+            if (!registrarCliente(cliente)) {
+                return null;
+            }
         }
 
         String idRenta = "R-" + (historialRentas.size() + 1);
-
         Renta nuevaRenta = new Renta(idRenta, cliente, vehiculo, seguro, LocalDate.now(), dias);
 
-        vehiculo.setDisponible(false);
-        historialRentas.add(nuevaRenta);
-
-        return nuevaRenta;
+        if (rentaDAO.insertar(nuevaRenta)) {
+            vehiculo.setDisponible(false);
+            vehiculoDAO.actualizar(vehiculo);
+            historialRentas.add(nuevaRenta);
+            return nuevaRenta;
+        }
+        return null;
     }
-
 
     public Renta buscarRentaPorId(String idRenta) {
         for (Renta renta : historialRentas) {
@@ -135,15 +154,19 @@ public class EmpresaRenta {
 
         if (renta != null && renta.getEstatus().equals("Activa")) {
             if (nuevoVehiculo != null && nuevoVehiculo != renta.getVehiculo()) {
-                renta.getVehiculo().setDisponible(true);
+                Vehiculo vehiculoAnterior = renta.getVehiculo();
+                vehiculoAnterior.setDisponible(true);
+                vehiculoDAO.actualizar(vehiculoAnterior);
+
                 nuevoVehiculo.setDisponible(false);
+                vehiculoDAO.actualizar(nuevoVehiculo);
                 renta.setVehiculo(nuevoVehiculo);
             }
 
             renta.setDias(nuevosDias);
             renta.setSeguro(nuevoSeguro);
-            renta.calcularTotal(); 
-            return true;
+            renta.calcularTotal();
+            return rentaDAO.actualizar(renta);
         }
         return false;
     }
@@ -154,11 +177,11 @@ public class EmpresaRenta {
         if (renta != null && renta.getEstatus().equals("Activa")) {
             renta.setEstatus("Cancelada");
             renta.getVehiculo().setDisponible(true);
-            return true;
+            vehiculoDAO.actualizar(renta.getVehiculo());
+            return rentaDAO.actualizar(renta);
         }
         return false;
     }
-
 
     public ArrayList<Renta> filtrarRentas(String periodo, String busquedaAuto) {
         ArrayList<Renta> resultado = new ArrayList<>();
@@ -181,7 +204,7 @@ public class EmpresaRenta {
             }
 
             if (busquedaAuto == null || busquedaAuto.isEmpty()) {
-                cumpleAuto = true; 
+                cumpleAuto = true;
             } else {
                 String texto = busquedaAuto.toLowerCase();
                 String placa = renta.getVehiculo().getPlaca().toLowerCase();
