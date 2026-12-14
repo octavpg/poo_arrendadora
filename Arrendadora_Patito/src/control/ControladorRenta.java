@@ -79,6 +79,10 @@ public class ControladorRenta implements ActionListener {
             registrarCliente();
         } else if (src == vista.getBtn_BuscarCliente()) {
             buscarCliente();
+        } else if (src == vista.getBtn_ModificarDatosCliente()) {
+            modificarCliente();
+        } else if (src == vista.getBtn_EliminarCliente()) {
+            eliminarCliente();
         } else if (src == vista.getBtn_Buscar()) {
             buscarReservacion();
         } else if (src == vista.getBtn_GuardarCambios()) {
@@ -149,6 +153,23 @@ public class ControladorRenta implements ActionListener {
         vista.getTextField_Tarifa().setText("");
     }
 
+    private void limpiarCamposCliente() {
+        vista.getTextField_IdCliente().setText("");
+        vista.getTextField_NombreCliente().setText("");
+        vista.getTextField_TelefonoCliente().setText("");
+        vista.getTextField_CorreoCliente().setText("");
+        vista.getTextField_LicenciaCliente().setText("");
+    }
+
+    private void limpiarCamposReservacion() {
+        vista.getTextField_IdReserva().setText("");
+        vista.getTextField_DiasRenta().setText("");
+        vista.getTextField_Nombre().setText("");
+        vista.getTextField_Telefono().setText("");
+        vista.getTextField_Correo().setText("");
+        vista.getTextField_Licencia().setText("");
+    }
+
     private void modificarVehiculo() {
         try {
             String placa = vista.getTextField_Placa().getText().trim();
@@ -178,7 +199,7 @@ public class ControladorRenta implements ActionListener {
             JOptionPane.showMessageDialog(vista, "Vehículo eliminado.");
             refrescarTodo();
         } else {
-            JOptionPane.showMessageDialog(vista, "No se pudo eliminar (verifica placa o disponibilidad).");
+            JOptionPane.showMessageDialog(vista, "No se pudo eliminar (verifica placa, disponibilidad o si tiene rentas registradas).");
         }
     }
 
@@ -189,12 +210,18 @@ public class ControladorRenta implements ActionListener {
         String correo = vista.getTextField_CorreoCliente().getText().trim();
         String licencia = vista.getTextField_LicenciaCliente().getText().trim();
 
+        if (id.isEmpty() || nombre.isEmpty() || licencia.isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Completa al menos ID, nombre y licencia del cliente.");
+            return;
+        }
+
         Cliente c = new Cliente(id, nombre, licencia, telefono, correo);
         if (modelo.registrarCliente(c)) {
+            limpiarCamposCliente();
             JOptionPane.showMessageDialog(vista, "Cliente registrado.");
             refrescarTablaClientes();
         } else {
-            JOptionPane.showMessageDialog(vista, "No se pudo registrar el cliente.");
+            JOptionPane.showMessageDialog(vista, "No se pudo registrar el cliente (¿ID duplicado?).");
         }
     }
 
@@ -208,6 +235,43 @@ public class ControladorRenta implements ActionListener {
             vista.getTextField_LicenciaCliente().setText(c.getLicenciaConducir());
         } else {
             JOptionPane.showMessageDialog(vista, "Cliente no encontrado.");
+        }
+    }
+
+    private void modificarCliente() {
+        String id = vista.getTextField_IdCliente().getText().trim();
+        String nombre = vista.getTextField_NombreCliente().getText().trim();
+        String telefono = vista.getTextField_TelefonoCliente().getText().trim();
+        String correo = vista.getTextField_CorreoCliente().getText().trim();
+        String licencia = vista.getTextField_LicenciaCliente().getText().trim();
+
+        if (id.isEmpty() || nombre.isEmpty() || licencia.isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Completa ID, nombre y licencia para modificar.");
+            return;
+        }
+
+        if (modelo.modificarCliente(id, nombre, licencia, telefono, correo)) {
+            limpiarCamposCliente();
+            JOptionPane.showMessageDialog(vista, "Cliente actualizado.");
+            refrescarTodo();
+        } else {
+            JOptionPane.showMessageDialog(vista, "No se encontró el cliente.");
+        }
+    }
+
+    private void eliminarCliente() {
+        String id = vista.getTextField_IdCliente().getText().trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Ingresa el ID del cliente a eliminar.");
+            return;
+        }
+
+        if (modelo.eliminarCliente(id)) {
+            limpiarCamposCliente();
+            JOptionPane.showMessageDialog(vista, "Cliente eliminado.");
+            refrescarTodo();
+        } else {
+            JOptionPane.showMessageDialog(vista, "No se pudo eliminar (verifica el ID o si el cliente tiene rentas registradas).");
         }
     }
 
@@ -240,16 +304,24 @@ public class ControladorRenta implements ActionListener {
 
             if (!idExistente.isEmpty() && modelo.buscarRentaPorId(idExistente) != null) {
                 if (modelo.modificarRenta(idExistente, seleccionado, dias, seguro)) {
+                    limpiarCamposReservacion();
                     JOptionPane.showMessageDialog(vista, "Reservación actualizada.");
                     refrescarTodo();
+                } else {
+                    JOptionPane.showMessageDialog(vista, "No se pudo actualizar (verifica que la reservación esté activa).");
                 }
             } else {
                 String licencia = vista.getTextField_Licencia().getText().trim();
                 String nombre = vista.getTextField_Nombre().getText().trim();
                 String telefono = vista.getTextField_Telefono().getText().trim();
                 String correo = vista.getTextField_Correo().getText().trim();
-                String idCliente = licencia.isEmpty() ? "CLI-" + (modelo.getClientes().size() + 1) : licencia;
 
+                if (nombre.isEmpty() || licencia.isEmpty()) {
+                    JOptionPane.showMessageDialog(vista, "Completa al menos el nombre y la licencia del cliente.");
+                    return;
+                }
+
+                String idCliente = licencia;
                 Cliente cliente = modelo.buscarClientePorId(idCliente);
                 if (cliente == null) {
                     cliente = new Cliente(idCliente, nombre, licencia, telefono, correo);
@@ -257,6 +329,7 @@ public class ControladorRenta implements ActionListener {
 
                 Renta creada = modelo.generarRenta(cliente, seleccionado, seguro, dias);
                 if (creada != null) {
+                    limpiarCamposReservacion();
                     JOptionPane.showMessageDialog(vista, "Renta creada: " + creada.getIdRenta());
                     refrescarTodo();
                 } else {
@@ -271,6 +344,7 @@ public class ControladorRenta implements ActionListener {
     private void cancelarReservacion() {
         String idRenta = vista.getTextField_IdReserva().getText().trim();
         if (modelo.cancelarRenta(idRenta)) {
+            limpiarCamposReservacion();
             JOptionPane.showMessageDialog(vista, "Reservación cancelada.");
             refrescarTodo();
         } else {
@@ -358,7 +432,8 @@ public class ControladorRenta implements ActionListener {
                 r.getDias(),
                 r.getSeguro().obtenerCobertura(),
                 r.getFechaRenta(),
-                r.getCostoTotal()
+                r.getCostoTotal(),
+                r.getEstatus()
             });
             if (!"Cancelada".equalsIgnoreCase(r.getEstatus())) {
                 ingresos += r.getCostoTotal();

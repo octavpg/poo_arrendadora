@@ -1,33 +1,30 @@
 package gui;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.JTable;
-import javax.swing.JComboBox;
-import javax.swing.JTextField;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
-import javax.swing.JScrollPane;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.ButtonGroup;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
-import javax.swing.table.DefaultTableModel;
-import java.awt.GridLayout;
-import javax.swing.BoxLayout;
-import javax.swing.LayoutStyle.ComponentPlacement;
-import java.awt.Color;
-import javax.swing.JTabbedPane;
-import java.awt.Font;
 import javax.swing.JCheckBox;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.LayoutStyle.ComponentPlacement;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
-import javax.swing.ButtonGroup;
+import javax.swing.table.DefaultTableModel;
 
 public class Interfaz extends JFrame {
 	private JTable table;
@@ -80,14 +77,16 @@ public class Interfaz extends JFrame {
 		getContentPane().add(tabbedPane, BorderLayout.CENTER);
 		
 		table = new JTable();
-		table.setBackground(new Color(255, 255, 255));
-		table.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-				"Marca", "Modelo", "A\u00F1o", "Placa", "Tarifa diaria", "Disponibilidad"
-			}
-		));
+			table.setBackground(new Color(255, 255, 255));
+			table.setModel(new DefaultTableModel(
+    		new Object[][] {},
+    		new String[] { "Marca", "Modelo", "A\u00F1o", "Placa", "Tarifa diaria", "Disponibilidad" }
+			) {
+    		@Override
+    		public boolean isCellEditable(int row, int column) {
+        	return false;
+    		}
+		});
 		
 		JPanel Inventario = new JPanel();
 		tabbedPane.addTab("Inventario", null, Inventario, null);
@@ -478,13 +477,15 @@ public class Interfaz extends JFrame {
 		Clientes.add(scrollPane_1_1, BorderLayout.CENTER);
 		
 		table_1 = new JTable();
-		table_1.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-				"ID Cliente", "Nombre", "Tel\u00E9fono", "Correo", "Licencia"
-			}
-		));
+			table_1.setModel(new DefaultTableModel(
+    		new Object[][] {},
+    		new String[] { "ID Cliente", "Nombre", "Tel\u00E9fono", "Correo", "Licencia" }
+			) {
+    		@Override
+    		public boolean isCellEditable(int row, int column) {
+       		 return false;
+   			 }
+		});
 		scrollPane_1_1.setViewportView(table_1);
 		
 		JPanel panel_3 = new JPanel();
@@ -704,13 +705,15 @@ public class Interfaz extends JFrame {
 		Reporte.add(scrollPane, BorderLayout.CENTER);
 		
 		table_2 = new JTable();
-		table_2.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-				"ID Renta", "Cliente", "Veh\u00EDculo", "Placa", "D\u00EDas", "Seguro", "Fecha de Inicio", "Costo"
-			}
-		));
+			table_2.setModel(new DefaultTableModel(
+   			new Object[][] {},
+    		new String[] { "ID Renta", "Cliente", "Veh\u00EDculo", "Placa", "D\u00EDas", "Seguro", "Fecha de Inicio", "Costo", "Estatus" }
+			) {
+   			 @Override
+   			 public boolean isCellEditable(int row, int column) {
+       		 return false;
+   			 }
+		});
 		scrollPane.setViewportView(table_2);
 	}
 	public JTextField getTextField_IdCliente() {

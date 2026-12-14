@@ -67,7 +67,7 @@ public class EmpresaRenta {
         Vehiculo vehiculo = buscarVehiculoPorPlaca(placa);
 
         if (vehiculo != null && vehiculo.isDisponible()) {
-            if (vehiculoDAO.eliminar(placa)) {
+            if (vehiculoDAO.eliminar(vehiculo.getPlaca())) {
                 inventario.remove(vehiculo);
                 return true;
             }
@@ -100,6 +100,31 @@ public class EmpresaRenta {
         if (buscarClientePorId(cliente.getIdCliente()) == null) {
             if (clienteDAO.insertar(cliente)) {
                 clientes.add(cliente);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean modificarCliente(String idCliente, String nuevoNombre, String nuevaLicencia, String nuevoTelefono, String nuevoCorreo) {
+        Cliente cliente = buscarClientePorId(idCliente);
+
+        if (cliente != null) {
+            cliente.setNombre(nuevoNombre);
+            cliente.setLicenciaConducir(nuevaLicencia);
+            cliente.setTelefono(nuevoTelefono);
+            cliente.setCorreo(nuevoCorreo);
+            return clienteDAO.actualizar(cliente);
+        }
+        return false;
+    }
+
+    public boolean eliminarCliente(String idCliente) {
+        Cliente cliente = buscarClientePorId(idCliente);
+
+        if (cliente != null) {
+            if (clienteDAO.eliminar(cliente.getIdCliente())) {
+                clientes.remove(cliente);
                 return true;
             }
         }

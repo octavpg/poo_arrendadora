@@ -23,6 +23,34 @@ public class ClienteDAO {
         }
     }
 
+    public boolean actualizar(Cliente c) {
+        String sql = "UPDATE clientes SET nombre = ?, licencia_conducir = ?, telefono = ?, correo = ? WHERE id_cliente = ?";
+        try (Connection conn = ConexionDB.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, c.getNombre());
+            ps.setString(2, c.getLicenciaConducir());
+            ps.setString(3, c.getTelefono());
+            ps.setString(4, c.getCorreo());
+            ps.setString(5, c.getIdCliente());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error al actualizar cliente: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean eliminar(String idCliente) {
+        String sql = "DELETE FROM clientes WHERE id_cliente = ?";
+        try (Connection conn = ConexionDB.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idCliente);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error al eliminar cliente: " + e.getMessage());
+            return false;
+        }
+    }
+
     public ArrayList<Cliente> listarTodos() {
         ArrayList<Cliente> lista = new ArrayList<>();
         String sql = "SELECT * FROM clientes";
