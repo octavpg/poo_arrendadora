@@ -3,6 +3,7 @@ package control;
 import gui.Interfaz;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
@@ -427,8 +428,9 @@ public class ControladorRenta implements ActionListener {
 
         String periodo = String.valueOf(vista.getComboBox_FiltroFecha().getSelectedItem());
         String referencia = vista.getTextField_FechaDeReferencia().getText().trim();
+        LocalDate fechaRef = referencia.isEmpty() ? LocalDate.now() : LocalDate.parse(referencia);
 
-        ArrayList<Renta> filtradas = modelo.filtrarRentas(periodo, referencia);
+        ArrayList<Renta> filtradas = modelo.filtrarRentas(periodo, fechaRef);
         double ingresos = 0;
         int rentados = 0;
 

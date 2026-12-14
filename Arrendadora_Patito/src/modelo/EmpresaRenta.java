@@ -208,9 +208,9 @@ public class EmpresaRenta {
         return false;
     }
 
-    public ArrayList<Renta> filtrarRentas(String periodo, String busquedaAuto) {
+    public ArrayList<Renta> filtrarRentas(String periodo, LocalDate fechaReferencia) {
         ArrayList<Renta> resultado = new ArrayList<>();
-        LocalDate hoy = LocalDate.now();
+        LocalDate base = (fechaReferencia != null) ? fechaReferencia : LocalDate.now();
 
         for (Renta renta : historialRentas) {
             boolean cumplePeriodo = false;
@@ -219,34 +219,23 @@ public class EmpresaRenta {
             if (periodo.equalsIgnoreCase("Todos")) {
                 cumplePeriodo = true;
             } else if (periodo.equalsIgnoreCase("Día") || periodo.equalsIgnoreCase("Dia")) {
-                cumplePeriodo = renta.getFechaRenta().equals(hoy);
+                cumplePeriodo = renta.getFechaRenta().equals(base);
             } else if (periodo.equalsIgnoreCase("Semana")) {
-                LocalDate haceUnaSemana = hoy.minusDays(7);
-                cumplePeriodo = !renta.getFechaRenta().isBefore(haceUnaSemana);
+                LocalDate haceUnaSemana = base.minusDays(7);
+                cumplePeriodo = !renta.getFechaRenta().isBefore(haceUnaSemana) && !renta.getFechaRenta().isAfter(base);
             } else if (periodo.equalsIgnoreCase("Mes")) {
-                cumplePeriodo = renta.getFechaRenta().getMonth() == hoy.getMonth()
-                             && renta.getFechaRenta().getYear() == hoy.getYear();
+                cumplePeriodo = renta.getFechaRenta().getMonth() == base.getMonth()
+                             && renta.getFechaRenta().getYear() == base.getYear();
             }
 
-            if (busquedaAuto == null || busquedaAuto.isEmpty()) {
-                cumpleAuto = true;
-            } else {
-                String texto = busquedaAuto.toLowerCase();
-                String placa = renta.getVehiculo().getPlaca().toLowerCase();
-                String modelo = renta.getVehiculo().getModelo().toLowerCase();
-
-                if (placa.contains(texto) || modelo.contains(texto)) {
-                    cumpleAuto = true;
-                }
-            }
-
-            if (cumplePeriodo && cumpleAuto) {
+            if (cumplePeriodo) {
                 resultado.add(renta);
             }
         }
 
         return resultado;
     }
+    
     public String generarSiguienteIdCliente() {
         int max = 0;
         for (Cliente c : clientes) {
