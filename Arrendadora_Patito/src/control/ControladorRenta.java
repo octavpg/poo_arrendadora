@@ -175,6 +175,10 @@ public class ControladorRenta implements ActionListener {
             String placa = vista.getTextField_Placa().getText().trim();
             String marca = vista.getTextField_Marca().getText().trim();
             String modeloAuto = vista.getTextField_Modelo().getText().trim();
+            if (placa.isEmpty() || marca.isEmpty() || modeloAuto.isEmpty()) {
+                JOptionPane.showMessageDialog(vista, "Completa placa, marca y modelo para modificar.");
+                return;
+            }
             int anio = Integer.parseInt(vista.getTextField_Año().getText().trim());
             double tarifa = Double.parseDouble(vista.getTextField_Tarifa().getText().trim());
 
@@ -203,27 +207,32 @@ public class ControladorRenta implements ActionListener {
         }
     }
 
-    private void registrarCliente() {
-        String id = vista.getTextField_IdCliente().getText().trim();
-        String nombre = vista.getTextField_NombreCliente().getText().trim();
-        String telefono = vista.getTextField_TelefonoCliente().getText().trim();
-        String correo = vista.getTextField_CorreoCliente().getText().trim();
-        String licencia = vista.getTextField_LicenciaCliente().getText().trim();
+   private void registrarCliente() {
+    String nombre = vista.getTextField_NombreCliente().getText().trim();
+    String telefono = vista.getTextField_TelefonoCliente().getText().trim();
+    String correo = vista.getTextField_CorreoCliente().getText().trim();
+    String licencia = vista.getTextField_LicenciaCliente().getText().trim();
 
-        if (id.isEmpty() || nombre.isEmpty() || licencia.isEmpty()) {
-            JOptionPane.showMessageDialog(vista, "Completa al menos ID, nombre y licencia del cliente.");
-            return;
-        }
-
-        Cliente c = new Cliente(id, nombre, licencia, telefono, correo);
-        if (modelo.registrarCliente(c)) {
-            limpiarCamposCliente();
-            JOptionPane.showMessageDialog(vista, "Cliente registrado.");
-            refrescarTablaClientes();
-        } else {
-            JOptionPane.showMessageDialog(vista, "No se pudo registrar el cliente (¿ID duplicado?).");
-        }
+    if (nombre.isEmpty() || licencia.isEmpty()) {
+        JOptionPane.showMessageDialog(vista, "Completa al menos nombre y licencia del cliente.");
+        return;
     }
+
+    if (modelo.buscarClientePorLicencia(licencia) != null) {
+        JOptionPane.showMessageDialog(vista, "Ya existe un cliente registrado con esa licencia.");
+        return;
+    }
+
+    String id = modelo.generarSiguienteIdCliente();
+    Cliente c = new Cliente(id, nombre, licencia, telefono, correo);
+    if (modelo.registrarCliente(c)) {
+        limpiarCamposCliente();
+        JOptionPane.showMessageDialog(vista, "Cliente registrado con ID: " + id);
+        refrescarTablaClientes();
+    } else {
+        JOptionPane.showMessageDialog(vista, "No se pudo registrar el cliente.");
+    }
+}
 
     private void buscarCliente() {
         String id = vista.getTextField_IdCliente().getText().trim();
@@ -321,9 +330,9 @@ public class ControladorRenta implements ActionListener {
                     return;
                 }
 
-                String idCliente = licencia;
-                Cliente cliente = modelo.buscarClientePorId(idCliente);
+                Cliente cliente = modelo.buscarClientePorLicencia(licencia);
                 if (cliente == null) {
+                     String idCliente = modelo.generarSiguienteIdCliente();
                     cliente = new Cliente(idCliente, nombre, licencia, telefono, correo);
                 }
 

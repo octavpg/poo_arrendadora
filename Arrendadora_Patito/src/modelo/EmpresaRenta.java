@@ -247,4 +247,30 @@ public class EmpresaRenta {
 
         return resultado;
     }
+    public String generarSiguienteIdCliente() {
+        int max = 0;
+        for (Cliente c : clientes) {
+            String id = c.getIdCliente();
+            if (id != null && id.startsWith("CLI-")) {
+                try {
+                 int num = Integer.parseInt(id.substring(4));
+                 if (num > max) {
+                     max = num;
+                 }
+              } catch (NumberFormatException ignored) {
+            }
+        }
+    }
+    return "CLI-" + (max + 1);
+    }
+
+    public Cliente buscarClientePorLicencia(String licencia) {
+        for (Cliente c : clientes) {
+          if (c.getLicenciaConducir().equalsIgnoreCase(licencia)) {
+             return c;
+          }
+     }
+     return null;
+    }
+    
 }

@@ -38,8 +38,7 @@ public class VehiculoDAO {
             ps.setDouble(4, v.getTarifaDiaria());
             ps.setInt(5, v.isDisponible() ? 1 : 0);
             ps.setString(6, v.getPlaca());
-            ps.executeUpdate();
-            return true;
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al actualizar vehículo: " + e.getMessage());
             return false;
@@ -51,8 +50,7 @@ public class VehiculoDAO {
         try (Connection conn = ConexionDB.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, placa);
-            ps.executeUpdate();
-            return true;
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al eliminar vehículo: " + e.getMessage());
             return false;

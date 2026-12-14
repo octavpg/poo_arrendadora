@@ -688,16 +688,19 @@ public class Interfaz extends JFrame {
 		
 		textField_TotalReservaciones = new JTextField();
 		textField_TotalReservaciones.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_TotalReservaciones.setEditable(false);
 		Resumen.add(textField_TotalReservaciones);
 		textField_TotalReservaciones.setColumns(10);
-		
+
 		textField_VehículosRentados = new JTextField();
 		textField_VehículosRentados.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_VehículosRentados.setEditable(false);
 		Resumen.add(textField_VehículosRentados);
 		textField_VehículosRentados.setColumns(10);
-		
+
 		textField_IngresosTotales = new JTextField();
 		textField_IngresosTotales.setHorizontalAlignment(SwingConstants.CENTER);
+		textField_IngresosTotales.setEditable(false);
 		Resumen.add(textField_IngresosTotales);
 		textField_IngresosTotales.setColumns(10);
 		
